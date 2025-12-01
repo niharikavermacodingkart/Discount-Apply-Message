@@ -1,0 +1,16 @@
+{
+  "ratings": {
+    "stars": {
+      "label": "Ratings"
+    },
+    "home": {
+      "recommendationText": "Recommended Product!"
+    }
+  },
+  "announcement": {
+    "bar": {
+      "defaultText": "🎉 Announcement Bar!!",
+      "shopNow": "Shop Now"
+    }
+  }
+}

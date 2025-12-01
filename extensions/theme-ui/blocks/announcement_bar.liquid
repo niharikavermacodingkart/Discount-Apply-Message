@@ -1,0 +1,255 @@
+<div class="announcement-bar-full-width" style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};">
+  <div class="announcement-bar__inner">
+    {% if block.settings.icon != 'none' %}
+      <span class="announcement-bar__icon">
+        {% case block.settings.icon %}
+          {% when 'truck' %}
+            🚚
+          {% when 'tag' %}
+            🏷️
+          {% when 'gift' %}
+            🎁
+          {% when 'star' %}
+            ⭐
+          {% when 'bell' %}
+            🔔
+        {% endcase %}
+      </span>
+    {% endif %}
+    
+    <span class="announcement-bar__text">
+      {{ block.settings.text }}
+    </span>
+    
+    {% if block.settings.show_button and block.settings.button_link %}
+      <a href="{{ block.settings.button_link }}" class="announcement-bar__button" style="background-color: {{ block.settings.button_bg_color }}; color: {{ block.settings.button_text_color }};">
+        {{ block.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.announcement-bar-full-width {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-35.5vw + 50%);
+  padding: 12px 0;
+  text-align: center;
+  box-sizing: border-box;
+}  
+
+
+.announcement-bar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.announcement-bar__icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.announcement-bar__text {
+  margin: 0;
+  flex: 1;
+  min-width: 0; /* Prevents text overflow */
+}
+
+.announcement-bar__button {
+  padding: 6px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.announcement-bar__button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .announcement-bar__inner {
+    padding: 0 16px;
+  }
+  
+  .announcement-bar__text {
+    font-size: 14px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .announcement-bar-full-width {
+    padding: 10px 0;
+  }
+  
+  .announcement-bar__inner {
+    padding: 0 12px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  
+  .announcement-bar__icon {
+    font-size: 14px;
+  }
+  
+  .announcement-bar__text {
+    font-size: 12px;
+    text-align: center;
+    flex: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .announcement-bar__button {
+    padding: 4px 10px;
+    font-size: 11px;
+    margin-left: 0;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .announcement-bar-full-width {
+    padding: 8px 0;
+  }
+  
+  .announcement-bar__inner {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  
+  .announcement-bar__icon {
+    display: none; /* Hide icon on very small screens */
+  }
+  
+  .announcement-bar__text {
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  
+  .announcement-bar__button {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .announcement-bar__inner {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .announcement-bar__text {
+    white-space: normal;
+    text-align: center;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "🎉Announcement Bar"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bell",
+          "label": "Bell"
+        }
+      ],
+      "default": "tag"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#4CAF50"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#0f5a11ff"
+    }
+  ]
+}
+{% endschema %}
